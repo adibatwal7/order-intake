@@ -1,0 +1,52 @@
+{
+  "request_id": "R8",
+  "provenance": "simulated-handwritten",
+  "recorded_at": null,
+  "model_config": {
+    "provider": "none",
+    "model": "hand-written test double"
+  },
+  "prompt_sha": "1b5742bd61a262e1",
+  "request_sha": "d33161a224dfdfbd",
+  "responses": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "sim-0",
+          "name": "search_catalog",
+          "input": {
+            "query": "USB-C cables"
+          }
+        }
+      ],
+      "raw": {
+        "simulated": true
+      }
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "sim-submit",
+          "name": "submit_extraction",
+          "input": {
+            "lines": [
+              {
+                "source_quote": "5 USB-C cables",
+                "requested_text": "USB-C cables",
+                "sku": null,
+                "quantity": 5,
+                "quantity_text": "5",
+                "quantity_unit": "individual_items"
+              }
+            ]
+          }
+        }
+      ],
+      "raw": {
+        "simulated": true
+      }
+    }
+  ]
+}

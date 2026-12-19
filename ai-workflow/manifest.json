@@ -1,0 +1,185 @@
+{
+  "template": false,
+  "starter_pack_version": "2026-10-02",
+  "categories": {
+    "development_tools_and_models": {
+      "status": "used",
+      "files": [
+        "ai-workflow/README.md"
+      ],
+      "notes": "Claude in the Claude app as a coding agent: claude-fable-5-2 for most of the build, claude-opus-5-5 for the OpenRouter fixes and final review. Default settings. Antigravity IDE as editor (its AI agent not used). Python 3.12 on macOS. OpenRouter for the live model calls."
+    },
+    "plugins_and_extensions": {
+      "status": "not-used",
+      "files": [],
+      "notes": "No plugins or extensions affected the exercise."
+    },
+    "application_models_and_parameters": {
+      "status": "used",
+      "files": [
+        "intake/llm.py",
+        ".env.example",
+        "replay/"
+      ],
+      "notes": "Recorded run: OpenRouter, anthropic/claude-sonnet-5.5, December 19, 2026. Temperature not set (unsupported by this model), tool choice auto (forced tool use returned HTTP 400 via OpenRouter), one reminder turn, max 1024 output tokens, 60 s timeout, max 6 turns. Provider and model ID are recorded in each replay file."
+    },
+    "skills": {
+      "status": "used",
+      "files": [
+        "ai-workflow/starter-skill-snapshot/generate-assignment-data/SKILL.md"
+      ],
+      "notes": "The starter data skill was read and followed as written instructions for fixtures. It was not installed. No custom skills."
+    },
+    "agent_instructions_and_subagents": {
+      "status": "not-used",
+      "files": [],
+      "notes": "No agent instruction files and no sub-agents. Verification is deterministic code."
+    },
+    "hooks_and_scripts": {
+      "status": "not-used",
+      "files": [],
+      "notes": "No hooks."
+    },
+    "prompts_and_rules": {
+      "status": "used",
+      "files": [
+        "prompts/system.md",
+        "ai-workflow/prompts/development-brief.md"
+      ],
+      "notes": "Application system prompt and the development brief given to the coding agent."
+    },
+    "tool_and_mcp_settings": {
+      "status": "used",
+      "files": [
+        "intake/llm.py"
+      ],
+      "notes": "Two application tools defined in TOOLS: search_catalog (local catalog only) and submit_extraction. No MCP servers."
+    },
+    "permissions_and_environment_names": {
+      "status": "default",
+      "files": [
+        ".env.example",
+        "ai-workflow/.env.example"
+      ],
+      "notes": "Default permissions. Variables: MODEL_PROVIDER, MODEL_ID, MODEL_API_KEY, optional MODEL_TEMPERATURE, MODEL_TIMEOUT_S, MODEL_BASE_URL. No values stored."
+    }
+  },
+  "configuration_records": [
+    {
+      "name": "Application system prompt",
+      "category": "prompts_and_rules",
+      "purpose": "Tells the model to extract order lines, use the catalog lookup, never guess products or pack sizes, and submit a structured result.",
+      "original_path_or_scope": "prompts/system.md",
+      "saved_path": "prompts/system.md",
+      "version_or_commit": "see Git history",
+      "used_during": "every application model call",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Application tool definitions",
+      "category": "tool_and_mcp_settings",
+      "purpose": "search_catalog and submit_extraction schemas sent with each model call.",
+      "original_path_or_scope": "intake/llm.py",
+      "saved_path": "intake/llm.py",
+      "version_or_commit": "see Git history",
+      "used_during": "every application model call",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Application model parameters",
+      "category": "application_models_and_parameters",
+      "purpose": "Temperature, output limit, timeout, turn limit, provider and model ID.",
+      "original_path_or_scope": "intake/llm.py and .env",
+      "saved_path": ".env.example",
+      "version_or_commit": "see Git history",
+      "used_during": "live calls; copied into each replay file",
+      "status": "used",
+      "redactions": [
+        "MODEL_API_KEY value omitted"
+      ]
+    },
+    {
+      "name": "Live model gateway",
+      "category": "application_models_and_parameters",
+      "purpose": "OpenRouter account used to call anthropic/claude-sonnet-5.5 for the recorded run.",
+      "original_path_or_scope": ".env (not committed)",
+      "saved_path": ".env.example",
+      "version_or_commit": "2026-12-19 run",
+      "used_during": "live run",
+      "status": "used",
+      "redactions": [
+        "MODEL_API_KEY value omitted"
+      ]
+    },
+    {
+      "name": "Development brief",
+      "category": "prompts_and_rules",
+      "purpose": "The instruction given to the coding agent to build the assignment within the brief's scope.",
+      "original_path_or_scope": "chat message",
+      "saved_path": "ai-workflow/prompts/development-brief.md",
+      "version_or_commit": "single version",
+      "used_during": "development",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Editor",
+      "category": "development_tools_and_models",
+      "purpose": "Reviewing, running and committing the code. Built-in AI agent not used.",
+      "original_path_or_scope": "Antigravity IDE",
+      "saved_path": "",
+      "version_or_commit": "",
+      "used_during": "development",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Coding agent",
+      "category": "development_tools_and_models",
+      "purpose": "Wrote code, tests, data additions and documentation; ran tests and a browser check.",
+      "original_path_or_scope": "Claude app, models claude-fable-5-2 and claude-opus-5-5",
+      "saved_path": "ai-workflow/README.md",
+      "version_or_commit": "claude-fable-5-2; claude-opus-5-5",
+      "used_during": "development",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Starter data skill",
+      "category": "skills",
+      "purpose": "Rules for extending fixtures and keeping expected results separate.",
+      "original_path_or_scope": "starter pack skills/generate-assignment-data/SKILL.md",
+      "saved_path": "ai-workflow/starter-skill-snapshot/generate-assignment-data/SKILL.md",
+      "version_or_commit": "starter pack 2026-10-02",
+      "used_during": "data preparation",
+      "status": "used",
+      "redactions": []
+    },
+    {
+      "name": "Hooks",
+      "category": "hooks_and_scripts",
+      "purpose": "none",
+      "original_path_or_scope": "none",
+      "saved_path": "",
+      "version_or_commit": "",
+      "used_during": "",
+      "status": "not-used",
+      "redactions": []
+    },
+    {
+      "name": "Sub-agents, model routing, context compaction",
+      "category": "agent_instructions_and_subagents",
+      "purpose": "none: no measured need at this size",
+      "original_path_or_scope": "none",
+      "saved_path": "",
+      "version_or_commit": "",
+      "used_during": "",
+      "status": "not-used",
+      "redactions": []
+    }
+  ],
+  "replay_command": "python -m intake process && python scripts/run_checks.py",
+  "workflow_example_path": "ai-workflow/README.md#one-workflow-example"
+}

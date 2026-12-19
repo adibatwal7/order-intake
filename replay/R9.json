@@ -1,0 +1,164 @@
+{
+  "request_id": "R9",
+  "provenance": "live-recorded",
+  "recorded_at": "2026-12-19T16:56:39+00:00",
+  "model_config": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-5.5",
+    "temperature": "0",
+    "tool_choice": "auto",
+    "max_output_tokens": 1024
+  },
+  "prompt_sha": "1b5742bd61a262e1",
+  "request_sha": "abea225e51f5efe2",
+  "responses": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_016KYyZ4FjV9bLkAhtMbuiVu",
+          "name": "search_catalog",
+          "input": {
+            "query": "USB-C cables"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699396-jntHuHqCoSb9K4AxaWgS",
+        "object": "chat.completion",
+        "created": 1797699396,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_016KYyZ4FjV9bLkAhtMbuiVu",
+                  "function": {
+                    "name": "search_catalog",
+                    "arguments": "{\"query\": \"USB-C cables\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1220,
+          "completion_tokens": 54,
+          "total_tokens": 1274,
+          "cost": 0.00298,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00298,
+            "upstream_inference_prompt_cost": 0.00244,
+            "upstream_inference_completions_cost": 0.00054
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_01UA8ie39dG3vfb7NmcXJCQ8",
+          "name": "submit_extraction",
+          "input": {
+            "lines": [
+              {
+                "source_quote": "We need 15 USB-C cables for the new office.",
+                "requested_text": "USB-C cables",
+                "sku": null,
+                "quantity": 15,
+                "quantity_text": "15",
+                "quantity_unit": "individual_items"
+              }
+            ],
+            "clarification_draft": "Hello Morgan, thank you for your order. We carry USB-C cables in two lengths: 1 m (CAB-1) and 2 m (CAB-2). Which length would you like for the 15 cables?"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699397-aXFojHTBQMNaMPztyOov",
+        "object": "chat.completion",
+        "created": 1797699397,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_01UA8ie39dG3vfb7NmcXJCQ8",
+                  "function": {
+                    "name": "submit_extraction",
+                    "arguments": "{\"lines\": [{\"source_quote\":\"We need 15 USB-C cables for the new office.\",\"requested_text\":\"USB-C cables\",\"sku\":null,\"quantity\":15,\"quantity_text\":\"15\",\"quantity_unit\":\"individual_items\"}], \"clarification_draft\": \"Hello Morgan, thank you for your order. We carry USB-C cables in two lengths: 1 m (CAB-1) and 2 m (CAB-2). Which length would you like for the 15 cables?\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1412,
+          "completion_tokens": 218,
+          "total_tokens": 1630,
+          "cost": 0.005004,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.005004,
+            "upstream_inference_prompt_cost": 0.002824,
+            "upstream_inference_completions_cost": 0.00218
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

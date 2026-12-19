@@ -1,0 +1,165 @@
+{
+  "request_id": "R1",
+  "provenance": "live-recorded",
+  "recorded_at": "2026-12-19T16:56:19+00:00",
+  "model_config": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-5.5",
+    "temperature": "0",
+    "tool_choice": "auto",
+    "max_output_tokens": 1024
+  },
+  "prompt_sha": "1b5742bd61a262e1",
+  "request_sha": "db0fd1079e5274a3",
+  "responses": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_016WQtKy4dDA6b8mXcwBsssb",
+          "name": "search_catalog",
+          "input": {
+            "query": "CAB-1 cables"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699377-UfZPhmWJUDPzF2alqS7j",
+        "object": "chat.completion",
+        "created": 1797699377,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_016WQtKy4dDA6b8mXcwBsssb",
+                  "function": {
+                    "name": "search_catalog",
+                    "arguments": "{\"query\": \"CAB-1 cables\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1207,
+          "completion_tokens": 56,
+          "total_tokens": 1263,
+          "cost": 0.002974,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002974,
+            "upstream_inference_prompt_cost": 0.002414,
+            "upstream_inference_completions_cost": 0.00056
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_016UUACbaiihdNmyj45tLP6K",
+          "name": "submit_extraction",
+          "input": {
+            "lines": [
+              {
+                "source_quote": "Please send 2 individual CAB-1 cables.",
+                "requested_text": "CAB-1 cables",
+                "sku": "CAB-1",
+                "quantity": 2,
+                "quantity_text": "2",
+                "quantity_unit": "individual_items"
+              }
+            ],
+            "clarification_draft": null,
+            "notes": null
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699378-nF9gF71nj8e4htl1Dy1V",
+        "object": "chat.completion",
+        "created": 1797699378,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_016UUACbaiihdNmyj45tLP6K",
+                  "function": {
+                    "name": "submit_extraction",
+                    "arguments": "{\"lines\": [{\"source_quote\":\"Please send 2 individual CAB-1 cables.\",\"requested_text\":\"CAB-1 cables\",\"sku\":\"CAB-1\",\"quantity\":2,\"quantity_text\":\"2\",\"quantity_unit\":\"individual_items\"}], \"clarification_draft\": null, \"notes\": null}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1357,
+          "completion_tokens": 181,
+          "total_tokens": 1538,
+          "cost": 0.004524,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004524,
+            "upstream_inference_prompt_cost": 0.002714,
+            "upstream_inference_completions_cost": 0.00181
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

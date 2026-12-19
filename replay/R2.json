@@ -1,0 +1,165 @@
+{
+  "request_id": "R2",
+  "provenance": "live-recorded",
+  "recorded_at": "2026-12-19T16:56:22+00:00",
+  "model_config": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-5.5",
+    "temperature": "0",
+    "tool_choice": "auto",
+    "max_output_tokens": 1024
+  },
+  "prompt_sha": "1b5742bd61a262e1",
+  "request_sha": "04683209cf357ed2",
+  "responses": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_018dkN9Zdq3yusGw5Fe8cSMN",
+          "name": "search_catalog",
+          "input": {
+            "query": "Moon adapter"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699379-yQWKYHr2KUbLYJAefjSq",
+        "object": "chat.completion",
+        "created": 1797699379,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_018dkN9Zdq3yusGw5Fe8cSMN",
+                  "function": {
+                    "name": "search_catalog",
+                    "arguments": "{\"query\": \"Moon adapter\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1201,
+          "completion_tokens": 54,
+          "total_tokens": 1255,
+          "cost": 0.002942,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002942,
+            "upstream_inference_prompt_cost": 0.002402,
+            "upstream_inference_completions_cost": 0.00054
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_014Dm5qmPtCXFoNRsDHyQFpe",
+          "name": "submit_extraction",
+          "input": {
+            "lines": [
+              {
+                "source_quote": "one Moon adapter",
+                "requested_text": "Moon adapter",
+                "sku": null,
+                "quantity": 1,
+                "quantity_text": "one",
+                "quantity_unit": "individual_items"
+              }
+            ],
+            "clarification_draft": "Hello, thank you for your order. We couldn't find a product called \"Moon adapter\" in our catalog. Could you please give us more details, such as a product code, brand, or specifications, so we can identify the right item?",
+            "notes": "Catalog lookup for \"Moon adapter\" returned unknown; SKU left blank."
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699380-2NWERN4ZuOebfZmjh5zn",
+        "object": "chat.completion",
+        "created": 1797699380,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_014Dm5qmPtCXFoNRsDHyQFpe",
+                  "function": {
+                    "name": "submit_extraction",
+                    "arguments": "{\"lines\": [{\"source_quote\":\"one Moon adapter\",\"requested_text\":\"Moon adapter\",\"sku\":null,\"quantity\":1,\"quantity_text\":\"one\",\"quantity_unit\":\"individual_items\"}], \"clarification_draft\": \"Hello, thank you for your order. We couldn't find a product called \\\"Moon adapter\\\" in our catalog. Could you please give us more details, such as a product code, brand, or specifications, so we can identify the right item?\", \"notes\": \"Catalog lookup for \\\"Moon adapter\\\" returned unknown; SKU left blank.\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1293,
+          "completion_tokens": 258,
+          "total_tokens": 1551,
+          "cost": 0.005166,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.005166,
+            "upstream_inference_prompt_cost": 0.002586,
+            "upstream_inference_completions_cost": 0.00258
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

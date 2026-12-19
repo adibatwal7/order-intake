@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Order intake review queue</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#1c2430;--muted:#5d6878;--line:#d9dee6;--bg:#f5f6f8;--card:#fff;--ok:#1b7a46;--warn:#a85d00;--bad:#b3261e;--dup:#5b5f97;--accent:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:16px 24px;background:var(--card);border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0}
+header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:20px;padding:20px 24px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center;background:var(--card);cursor:pointer;font:inherit;color:inherit}
+.tile b{display:block;font-size:20px}.tile span{font-size:11px;color:var(--muted)}.tile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px #1f5fbf33}
+select,input,button{font:inherit}select,input{padding:5px 7px;border:1px solid var(--line);border-radius:5px;background:#fff}
+button.act{padding:6px 12px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:5px;cursor:pointer}
+button.act.secondary{background:#fff;color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}
+ul.queue{list-style:none;margin:10px 0 0;padding:0}ul.queue li{border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:6px;cursor:pointer;background:#fff}
+ul.queue li[aria-current=true]{border-color:var(--accent)}ul.queue small{color:var(--muted);display:block}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff}
+.ready_for_review{background:var(--ok)}.needs_clarification{background:var(--warn)}.failed{background:var(--bad)}.duplicate{background:var(--dup)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px;color:var(--muted);margin-left:4px}
+.cols{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}@media(max-width:1100px){.cols{grid-template-columns:1fr}}
+pre{white-space:pre-wrap;background:#f1f3f6;border-radius:6px;padding:10px;margin:6px 0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+h2{font-size:16px;margin:0 0 8px}h3{font-size:13px;margin:16px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}.finding{color:var(--bad)}.muted{color:var(--muted)}.note{font-size:13px;color:var(--muted)}
+.edit{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.edit input{width:80px}.error{color:var(--bad);font-weight:600}
+</style></head><body>
+<header><h1>Order intake review queue</h1><p>All orders and messages here are local drafts. Nothing is sent to customers or an ERP.</p></header>
+<main>
+<section class="card" aria-label="Queue">
+  <div class="tiles" id="tiles"></div>
+  <label>Status <select id="filter"><option value="">All</option><option value="ready_for_review">Ready for review</option><option value="needs_clarification">Needs clarification</option><option value="failed">Failed</option><option value="duplicate">Duplicate</option></select></label>
+  <ul class="queue" id="queue"></ul>
+  <div id="insight" class="note"></div>
+</section>
+<section class="card" id="detail" aria-live="polite"><p class="muted">Select a request.</p></section>
+</main>
+<script>
+const LABEL={ready_for_review:"Ready for review",needs_clarification:"Needs clarification",failed:"Failed",duplicate:"Duplicate"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=c=>c==null?"—":"$"+(c/100).toFixed(2);
+let state={queue:[],summary:null,filter:"",selected:null};
+async function api(path,body){const r=await fetch(path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:undefined);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+async function refresh(){const d=await api("/api/queue");state.queue=d.queue;state.summary=d.summary;renderQueue()}
+function renderQueue(){
+  const s=state.summary;
+  document.getElementById("tiles").innerHTML=Object.keys(LABEL).map(k=>`<button class="tile" aria-pressed="${state.filter===k}" data-k="${k}"><b>${s.counts[k]}</b><span>${LABEL[k]}</span></button>`).join("");
+  document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{state.filter=state.filter===b.dataset.k?"":b.dataset.k;document.getElementById("filter").value=state.filter;renderQueue()});
+  const rows=state.queue.filter(r=>!state.filter||r.status===state.filter);
+  document.getElementById("queue").innerHTML=rows.map(r=>`<li data-id="${esc(r.request_id)}" aria-current="${state.selected===r.request_id}" tabindex="0">
+    <b>${esc(r.request_id)}</b> <span class="muted">order ${esc(r.order_ref??"—")}</span> <span class="badge ${r.status}">${LABEL[r.status]}</span>
+    ${r.review_state&&r.review_state!=="unreviewed"?`<span class="tag">${esc(r.review_state)}</span>`:""}
+    <small>${esc([(r.reasons||[]).join(", ").replaceAll("_"," "),r.total_cents!=null?money(r.total_cents):""].filter(Boolean).join(" · "))}</small></li>`).join("")||"<li class='muted'>Nothing in this status.</li>";
+  document.querySelectorAll("#queue li[data-id]").forEach(li=>{li.onclick=()=>select(li.dataset.id);li.onkeydown=e=>{if(e.key==="Enter")select(li.dataset.id)}});
+  const i=s.suggested_improvement;
+  document.getElementById("insight").innerHTML=`<h3>Summary</h3>${s.requests_received} requests received · ${s.draft_orders} draft orders (duplicates not counted)<br>
+    Valid but not yet reviewed: ${s.review.structurally_valid_not_yet_reviewed} · valid after correction: ${s.review.valid_after_reviewer_correction} · approved: ${s.review.approved_by_reviewer}
+    <h3>Exception reasons</h3>${Object.entries(s.exception_reasons).map(([k,v])=>`${esc(k.replaceAll("_"," "))}: ${v}`).join("<br>")||"none"}
+    ${i?`<h3>Suggested improvement</h3>${esc(i.text)} <span class="muted">(${esc(i.example_requests.join(", "))})</span>`:""}`;
+}
+async function select(id){state.selected=id;renderQueue();const row=state.queue.find(r=>r.request_id===id);const el=document.getElementById("detail");
+  try{
+    if(row.status==="duplicate"||(row.status==="failed"&&row.reasons[0]==="unusable_input")){const q=await api("/api/request/"+encodeURIComponent(id));
+      el.innerHTML=`<h2>${esc(id)} <span class="badge ${row.status}">${LABEL[row.status]}</span></h2><p>${esc(q.note)}</p>
+      ${row.duplicate_of?`<p>No new draft was created. <button class="act secondary" id="goto">Open ${esc(row.duplicate_of)}</button></p>`:""}
+      <h3>Original input (unchanged)</h3><pre>${esc(q.text??q.raw)}</pre>`;
+      const g=document.getElementById("goto");if(g)g.onclick=()=>select(row.duplicate_of);return}
+    renderOrder(await api("/api/order/"+encodeURIComponent(row.order_ref)));
+  }catch(e){el.innerHTML=`<p class="error">${esc(e.message)}</p>`}}
+function renderOrder(v,msg=""){const o=v.order,res=o.result,run=o.model_run,el=document.getElementById("detail");
+  const opts=cur=>`<option value="">(unresolved)</option>`+v.catalog.map(c=>`<option value="${esc(c.sku)}" ${c.sku===cur?"selected":""}>${esc(c.sku)} · ${esc(c.name)} · ${money(c.unit_cents)}</option>`).join("");
+  const lines=res.lines.map((l,i)=>{const f=res.findings.filter(x=>x.line===i);return `<tr>
+    <td>“${esc(l.source_quote)}”<div class="note">asked for: ${esc(l.requested_text)}</div></td>
+    <td><div class="edit"><label class="note" for="sku${i}">Product</label><select id="sku${i}">${opts(l.sku_source==="reviewer"?l.sku:l.resolved_sku)}</select>
+      <label class="note" for="qty${i}">Qty</label><input id="qty${i}" type="number" min="1" step="1" value="${l.resolved_quantity??""}">
+      <button class="act secondary" data-line="${i}">Save and recheck</button></div>
+      <div class="note">product from ${esc(l.sku_source)} · quantity from ${esc(l.quantity_source)}</div>
+      ${f.map(x=>`<div class="finding">✗ ${esc(x.reason)}: ${esc(x.detail)}</div>`).join("")}</td>
+    <td>${l.catalog_evidence.map(c=>`${esc(c.sku)} ${esc(c.name)} <span class="muted">(${esc(c.matched_by)})</span>`).join("<br>")||"<span class='muted'>no catalog match</span>"}</td>
+    <td class="num">${l.pricing?`${l.resolved_quantity} × ${money(l.pricing.unit_cents)}${l.pricing.discount_cents?`<br>− ${money(l.pricing.discount_cents)} bulk`:""}<br><b>${money(l.pricing.line_total_cents)}</b>`:"—"}</td></tr>`}).join("");
+  el.innerHTML=`<h2>${esc(o.request_id)} · order ${esc(o.order_ref)} <span class="badge ${o.status}">${LABEL[o.status]}</span> <span class="tag">${esc(o.review_state)}</span></h2>
+  ${msg?`<p class="error">${esc(msg)}</p>`:""}
+  <p class="note">${o.review_state==="approved"?"A reviewer approved this draft.":o.status==="ready_for_review"?"Passes every automatic check. A person has not approved it yet.":""}
+   Model run: <b>${esc(run.mode)}</b> (${esc(run.provenance)}) · ${esc(run.config.model??JSON.stringify(run.config))}</p>
+  ${o.failure?`<p class="error">Processing failed: ${esc(o.failure)}</p>`:""}
+  <div class="cols"><div><h3>Original request (unchanged)</h3><pre>${esc(v.request.text)}</pre>
+    ${v.duplicates.length?`<h3>Duplicates received</h3>${v.duplicates.map(d=>`<div class="note"><b>${esc(d.id)}</b>: ${esc(d.note)}</div>`).join("")}`:""}
+    ${res.clarification_draft?`<h3>Clarification draft (from checked findings)</h3><pre>${esc(res.clarification_draft)}</pre>`:""}
+    ${run.model_clarification?`<h3>Model's suggested wording (unchecked)</h3><pre>${esc(run.model_clarification)}</pre>`:""}</div>
+  <div><h3>Proposed order</h3><div style="overflow-x:auto"><table><thead><tr><th>From the request</th><th>Proposal and checks</th><th>Catalog support</th><th>Price</th></tr></thead><tbody>${lines||"<tr><td colspan=4 class='muted'>No lines.</td></tr>"}</tbody>
+    <tfoot><tr><td colspan="3"><b>Order total</b></td><td class="num"><b>${money(res.total_cents)}</b></td></tr></tfoot></table></div>
+    ${res.findings.filter(x=>x.line==null).map(x=>`<div class="finding">✗ ${esc(x.detail)}</div>`).join("")}
+    <p><button class="act" id="approve" ${o.status!=="ready_for_review"||o.review_state==="approved"?"disabled":""}>Approve draft</button></p>
+    <h3>Catalog lookups the model made</h3><pre>${esc(run.lookups.map(l=>l.query?`${l.query} → ${l.status}${l.sku?" "+l.sku:""}`:JSON.stringify(l)).join("\n")||"none")}</pre>
+    <h3>History</h3>${v.history.map(h=>`<div class="note"><b>${esc(h.at)}</b> ${esc(h.actor)} · ${esc(h.action)} ${h.action==="correction"?`line ${h.detail.line+1}: ${esc(JSON.stringify(h.detail.before))} → ${esc(JSON.stringify(h.detail.after))}`:esc(JSON.stringify(h.detail))}</div>`).join("")}</div></div>`;
+  el.querySelectorAll("button[data-line]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.line,body={line:i};
+    const sku=document.getElementById("sku"+i).value,qty=document.getElementById("qty"+i).value;
+    const cur=res.lines[i],curSku=cur.sku_source==="reviewer"?cur.sku:cur.resolved_sku;
+    if(sku&&sku!==curSku)body.sku=sku;if(qty!==""&&Number(qty)!==cur.resolved_quantity)body.quantity=Number(qty);
+    if(body.sku===undefined&&body.quantity===undefined){renderOrder(v,"Change the product or quantity first.");return}
+    try{const nv=await api(`/api/order/${encodeURIComponent(o.order_ref)}/correct`,body);await refresh();renderOrder(nv)}catch(e){renderOrder(v,e.message)}});
+  document.getElementById("approve").onclick=async()=>{try{const nv=await api(`/api/order/${encodeURIComponent(o.order_ref)}/approve`,{});await refresh();renderOrder(nv)}catch(e){renderOrder(v,e.message)}};
+}
+document.getElementById("filter").onchange=e=>{state.filter=e.target.value;renderQueue()};
+refresh();
+</script></body></html>

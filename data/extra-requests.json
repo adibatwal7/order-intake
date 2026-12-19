@@ -1,0 +1,13 @@
+{
+  "note": "Fictional additions to the starter seed. Hand-written; no random generation. See data/GENERATION.md.",
+  "requests": [
+    {"id": "R5", "order_ref": "O5", "text": "Hi team,\n\nPlease send 10 CAB-1 cables for the Leeds office.\n\nThanks,\nPriya"},
+    {"id": "R6", "order_ref": "O6", "text": "Hello,\n\nWe need 3 USB hubs and 12 of the 2 m USB-C cables.\n\nRegards,\nTomas"},
+    {"id": "R7", "order_ref": "O7", "text": "Morning,\n\nCan you send a few HUB-1 hubs this week?\n\nDana"},
+    {"id": "R8", "order_ref": "O8", "text": "Hi,\n\n5 USB-C cables please.\n\nLee"},
+    {"id": "R9", "order_ref": "O9", "text": "Hello,\n\nWe need 15 USB-C cables for the new office.\n\nBest,\nMorgan"},
+    {"id": "R10", "order_ref": "O5", "text": "Hi team,\n\nPlease send 12 CAB-1 cables for the Leeds office.\n\nThanks,\nPriya"},
+    {"id": "R11", "order_ref": "O11", "text": "Hi,\n\nPlease send 2 HUB-1 and one Moon adapter.\n\nSam"},
+    {"id": "R12", "order_ref": "O12"}
+  ]
+}

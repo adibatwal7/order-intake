@@ -1,0 +1,164 @@
+{
+  "request_id": "R5",
+  "provenance": "live-recorded",
+  "recorded_at": "2026-12-19T16:56:27+00:00",
+  "model_config": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-5.5",
+    "temperature": "0",
+    "tool_choice": "auto",
+    "max_output_tokens": 1024
+  },
+  "prompt_sha": "1b5742bd61a262e1",
+  "request_sha": "6c2925043b6776bf",
+  "responses": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_01AKWaaQEAB44m3Xfwzrf6iq",
+          "name": "search_catalog",
+          "input": {
+            "query": "CAB-1 cables"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699385-P0F1E4MXwjRPiZik5Vfd",
+        "object": "chat.completion",
+        "created": 1797699385,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_01AKWaaQEAB44m3Xfwzrf6iq",
+                  "function": {
+                    "name": "search_catalog",
+                    "arguments": "{\"query\": \"CAB-1 cables\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1228,
+          "completion_tokens": 56,
+          "total_tokens": 1284,
+          "cost": 0.003016,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003016,
+            "upstream_inference_prompt_cost": 0.002456,
+            "upstream_inference_completions_cost": 0.00056
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_01R3nGWPKyNRG9nMzvmXJgnC",
+          "name": "submit_extraction",
+          "input": {
+            "lines": [
+              {
+                "source_quote": "10 CAB-1 cables",
+                "requested_text": "CAB-1 cables",
+                "sku": "CAB-1",
+                "quantity": 10,
+                "quantity_text": "10",
+                "quantity_unit": "individual_items"
+              }
+            ],
+            "clarification_draft": null
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699386-i4zfZO25lE3WPEBdQQ1y",
+        "object": "chat.completion",
+        "created": 1797699386,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_01R3nGWPKyNRG9nMzvmXJgnC",
+                  "function": {
+                    "name": "submit_extraction",
+                    "arguments": "{\"lines\": [{\"source_quote\":\"10 CAB-1 cables\",\"requested_text\":\"CAB-1 cables\",\"sku\":\"CAB-1\",\"quantity\":10,\"quantity_text\":\"10\",\"quantity_unit\":\"individual_items\"}], \"clarification_draft\": null}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1378,
+          "completion_tokens": 152,
+          "total_tokens": 1530,
+          "cost": 0.004276,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004276,
+            "upstream_inference_prompt_cost": 0.002756,
+            "upstream_inference_completions_cost": 0.00152
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}

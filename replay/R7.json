@@ -1,0 +1,164 @@
+{
+  "request_id": "R7",
+  "provenance": "live-recorded",
+  "recorded_at": "2026-12-19T16:56:33+00:00",
+  "model_config": {
+    "provider": "openrouter",
+    "model": "anthropic/claude-sonnet-5.5",
+    "temperature": "0",
+    "tool_choice": "auto",
+    "max_output_tokens": 1024
+  },
+  "prompt_sha": "1b5742bd61a262e1",
+  "request_sha": "a753d3388462f10f",
+  "responses": [
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_016F4sAAe7tMQEkaVTuFabBQ",
+          "name": "search_catalog",
+          "input": {
+            "query": "HUB-1 hubs"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699391-FChbQJqQJ8UyRjHbEs62",
+        "object": "chat.completion",
+        "created": 1797699391,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_016F4sAAe7tMQEkaVTuFabBQ",
+                  "function": {
+                    "name": "search_catalog",
+                    "arguments": "{\"query\": \"HUB-1 hubs\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1217,
+          "completion_tokens": 57,
+          "total_tokens": 1274,
+          "cost": 0.003004,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003004,
+            "upstream_inference_prompt_cost": 0.002434,
+            "upstream_inference_completions_cost": 0.00057
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "text": "",
+      "tool_calls": [
+        {
+          "id": "toolu_01G8qW94f23FtTnBn8h2j7bk",
+          "name": "submit_extraction",
+          "input": {
+            "lines": [
+              {
+                "source_quote": "Can you send a few HUB-1 hubs this week?",
+                "requested_text": "HUB-1 hubs",
+                "sku": "HUB-1",
+                "quantity": null,
+                "quantity_text": "a few",
+                "quantity_unit": "unclear"
+              }
+            ],
+            "clarification_draft": "Hi Dana, thanks for your order. Could you let us know exactly how many HUB-1 hubs you need this week? Thanks!"
+          }
+        }
+      ],
+      "raw": {
+        "id": "gen-1797699392-S06ucZCTtC9FKa4iD9FJ",
+        "object": "chat.completion",
+        "created": 1797699392,
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "tool_use",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "toolu_01G8qW94f23FtTnBn8h2j7bk",
+                  "function": {
+                    "name": "submit_extraction",
+                    "arguments": "{\"lines\": [{\"source_quote\":\"Can you send a few HUB-1 hubs this week?\",\"requested_text\":\"HUB-1 hubs\",\"sku\":\"HUB-1\",\"quantity\":null,\"quantity_text\":\"a few\",\"quantity_unit\":\"unclear\"}], \"clarification_draft\": \"Hi Dana, thanks for your order. Could you let us know exactly how many HUB-1 hubs you need this week? Thanks!\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1363,
+          "completion_tokens": 204,
+          "total_tokens": 1567,
+          "cost": 0.004766,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004766,
+            "upstream_inference_prompt_cost": 0.002726,
+            "upstream_inference_completions_cost": 0.00204
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ]
+}
