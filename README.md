@@ -49,6 +49,8 @@ All 12 requests match the hand-written answer key. Queue at the end of the run:
 **4** ready for review · **5** need clarification · **1** failed (deliberately invalid input) ·
 **2** duplicates · **9** draft orders (duplicates not counted).
 
+Walkthrough for reviewers: [`SUBMISSION_WALKTHROUGH.md`](SUBMISSION_WALKTHROUGH.md)
+
 The first two live attempts failed on configuration, not on the logic. The code did not
 recognize `openrouter` as a provider, and then the model rejected forced tool use (HTTP 400).
 Both were fixed in `intake/llm.py`, and the run was recorded after the fixes. In both failed

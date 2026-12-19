@@ -38,7 +38,7 @@
 | Permissions | the app's defaults | default |
 | Model routing, context compaction, verifier agent | none | not-used (see below) |
 
-Earlier versions are in Git history. No user-level configuration affected the exercise, so
+This repo was committed once at submission; earlier states are described in the workflow example below. No user-level configuration affected the exercise, so
 nothing was copied or redacted. No secrets are stored; `.env` is git-ignored.
 
 ## One workflow example
