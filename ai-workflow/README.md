@@ -62,10 +62,10 @@ number, and requires the model to agree. Regression test:
 ## Reproduce or replay
 
 - Requirements: Python 3.10+, nothing to install.
-- Replay saved real responses without credentials: `python -m intake process`, then
-  `python scripts/run_checks.py`.
-- Record again: copy `.env.example` to `.env`, fill it in, `python -m intake reset`,
-  `python -m intake process --live`.
+- Replay saved real responses without credentials: `python3 -m intake process`, then
+  `python3 scripts/run_checks.py`.
+- Record again: copy `.env.example` to `.env`, fill it in, `python3 -m intake reset`,
+  `python3 -m intake process --live`.
 - No hooks exist, so there is nothing to enable.
 
 ## Decisions and limitations

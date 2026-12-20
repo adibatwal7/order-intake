@@ -3,7 +3,7 @@
 ## 1. What it is (30 seconds)
 Customer emails come in. A model reads each one and looks products up in the catalog. Code
 checks and prices the result. Clear orders become drafts for review; unclear ones get a
-clarification draft. Run `python -m intake process` then `python -m intake serve`.
+clarification draft. Run `python3 -m intake process` then `python3 -m intake serve`.
 
 ## 2. The queue (60 seconds)
 - Open R1: the original request beside the proposed order, the catalog entry that supports
@@ -23,7 +23,7 @@ guesses 24 for "two boxes", is caught. The one bug found in review is here too: 
 
 ## 4. Duplicates and corrections (60 seconds)
 - R4 has the same order reference and text as R1: marked duplicate, no model call, no second
-  draft. Run `python -m intake process` again: every request says `already_processed`.
+  draft. Run `python3 -m intake process` again: every request says `already_processed`.
 - R10 reuses R5's reference with different text: flagged as a conflicting duplicate. The
   rules do not say which version wins, so a person decides.
 - Open R9 (15 USB-C cables, ambiguous). Choose CAB-2, "Save and recheck": the draft becomes

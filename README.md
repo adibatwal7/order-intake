@@ -49,7 +49,7 @@ All 12 requests match the hand-written answer key. Queue at the end of the run:
 **4** ready for review · **5** need clarification · **1** failed (deliberately invalid input) ·
 **2** duplicates · **9** draft orders (duplicates not counted).
 
-Walkthrough for reviewers: [`SUBMISSION_WALKTHROUGH.md`](SUBMISSION_WALKTHROUGH.md)
+Video walkthrough (about 4 minutes): [Loom](https://www.loom.com/share/a00e062a64624beb88910a4bbef1cace) · Written walkthrough: [`SUBMISSION_WALKTHROUGH.md`](SUBMISSION_WALKTHROUGH.md)
 
 The first two live attempts failed on configuration, not on the logic. The code did not
 recognize `openrouter` as a provider, and then the model rejected forced tool use (HTTP 400).
@@ -65,15 +65,15 @@ key gives the same results.
 Python 3.10 or newer. No packages to install; it uses the standard library only.
 
 ```bash
-python -m intake process            # replay saved real model responses (no API key)
-python -m intake serve              # review queue at http://127.0.0.1:8000
-python -m unittest discover -s tests -t .
-python scripts/verify_expected.py   # re-derive the answer key's totals
-python scripts/run_checks.py        # five minimum-demonstration checks -> reports/check-results.md
+python3 -m intake process            # replay saved real model responses (no API key)
+python3 -m intake serve              # review queue at http://127.0.0.1:8000
+python3 -m unittest discover -s tests -t .
+python3 scripts/verify_expected.py   # re-derive the answer key's totals
+python3 scripts/run_checks.py        # five minimum-demonstration checks -> reports/check-results.md
 ```
 
-Other commands: `python -m intake summary` (counts and reasons as JSON),
-`python -m intake reset` (delete the local database, `var/intake.sqlite`).
+Other commands: `python3 -m intake summary` (counts and reasons as JSON),
+`python3 -m intake reset` (delete the local database, `var/intake.sqlite`).
 
 ### Live model calls
 
@@ -81,13 +81,13 @@ Copy `.env.example` to `.env`, set `MODEL_PROVIDER` (`anthropic`, `openai` or `o
 `MODEL_ID` and `MODEL_API_KEY`, then:
 
 ```bash
-python -m intake reset
-python -m intake process --live     # calls the model and saves each response under replay/
+python3 -m intake reset
+python3 -m intake process --live     # calls the model and saves each response under replay/
 ```
 
 ### Replay without an API key
 
-`python -m intake process` reads `replay/<request id>.json` and makes no network call. The
+`python3 -m intake process` reads `replay/<request id>.json` and makes no network call. The
 lookups, validation, pricing and storage all run again on the saved responses. Each saved
 file records the model configuration and a hash of the prompt and request text; a file
 recorded for different request text is refused. API keys are never written to these files.
@@ -99,7 +99,7 @@ recorded for different request text is refused. API keys are never written to th
 | `live` / `live-call` | a new model call in this run |
 | `replay` / `replayed:live-recorded` | a saved real response from `replay/` |
 | `replayed:simulated-handwritten` | a hand-written test double from `tests/simulated_responses/` (unit tests only) |
-| `simulated-failure` | a deliberate failure: `python -m intake process --simulate-failure R7=unavailable` or `R7=invalid` |
+| `simulated-failure` | a deliberate failure: `python3 -m intake process --simulate-failure R7=unavailable` or `R7=invalid` |
 
 ---
 
